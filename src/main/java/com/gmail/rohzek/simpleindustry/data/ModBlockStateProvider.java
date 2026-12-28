@@ -21,7 +21,7 @@ public class ModBlockStateProvider extends BlockStateProvider
     @Override
     protected void registerStatesAndModels() 
     {
-    	blockWithItem(SIBlocks.PLACEHOLDER_BLOCK);
+    	blockWithItem(SIBlocks.COAL_GENERATOR);
     }
 	
 	private void blockWithItem(DeferredBlock<?> deferredBlock) 

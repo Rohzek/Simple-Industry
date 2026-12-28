@@ -1,5 +1,6 @@
 package com.gmail.rohzek.simpleindustry.blocks;
 
+import com.gmail.rohzek.simpleindustry.blocks.blocktypes.generators.CoalGenerator;
 import com.gmail.rohzek.simpleindustry.lib.DeferredRegistration;
 
 import net.minecraft.world.level.block.Block;
@@ -8,7 +9,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 
 public class SIBlocks 
 {
-	public static final DeferredBlock<Block> PLACEHOLDER_BLOCK = DeferredRegistration.registerBlock("placeholder_block", () -> new Block(BlockBehaviour.Properties.of()));
+	public static final DeferredBlock<Block> COAL_GENERATOR = DeferredRegistration.registerBlock("COAL_GENERATOR", () -> new CoalGenerator());
 
 	public static void register() {}
 }

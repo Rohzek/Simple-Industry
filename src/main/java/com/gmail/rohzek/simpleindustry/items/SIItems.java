@@ -7,8 +7,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 public class SIItems 
 {
-	// Raws
-	public static final DeferredItem<Item> PLACEHOLDER_ITEM = DeferredRegistration.ITEMS.register("placeholder_item", () -> new Item(new Item.Properties()));
+	// Dusts
+	public static final DeferredItem<Item> IRON_DUST = DeferredRegistration.ITEMS.registerSimpleItem("iron_dust");
+	public static final DeferredItem<Item> GOLD_DUST = DeferredRegistration.ITEMS.registerSimpleItem("gold_dust");
+	public static final DeferredItem<Item> COPPER_DUST = DeferredRegistration.ITEMS.registerSimpleItem("copper_dust");
     
     public static void register() {}
 }

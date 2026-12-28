@@ -11,7 +11,9 @@ public class ConfigurationManager
     public static class General 
     {
     	public final ModConfigSpec.ConfigValue<Boolean> isDebug;
-
+    	public final ModConfigSpec.IntValue dustPerOre;
+    	public final ModConfigSpec.IntValue dustPerRaw;
+    	public final ModConfigSpec.IntValue generatorOutput;
     	
     	public General(ModConfigSpec.Builder builder)
         {
@@ -21,9 +23,20 @@ public class ConfigurationManager
                     .comment("Enables/Disables debug mode logging [false/true|default:false]")
                     .translation("debugmode." + Reference.MODID + ".config")
                     .define("isDebug", false);
+            
+            dustPerOre = builder
+                    .comment("Dust made by pulverizing one ore block [default:2]")
+                    .defineInRange("dustPerOre", 2, 1, 64);
+            
+            dustPerRaw = builder
+                    .comment("Dust made by pulverizing one raw metal [default:2]")
+                    .defineInRange("dustPerRaw", 2, 1, 64);
+            
+            generatorOutput = builder
+                    .comment("FE per tick made by the coal generator [default:40]")
+                    .defineInRange("generatorOutput", 40, 1, 10000);
 
             builder.pop();
         }
     }
 }
-

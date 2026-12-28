@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "simpleindustry:block/battery_side",
+    "north": "simpleindustry:block/battery_front",
+    "south": "simpleindustry:block/battery_side",
+    "east": "simpleindustry:block/battery_side",
+    "west": "simpleindustry:block/battery_side",
+    "up": "simpleindustry:block/battery_side",
+    "down": "simpleindustry:block/battery_side"
+  }
+}

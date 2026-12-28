@@ -1,0 +1,56 @@
+// Rewrites the 1.21.1 resources for the Minecraft version being built.
+def mc = minecraft_version
+def modId = mod_id
+def parts = mc.tokenize('.').collect { it as int }
+def atLeast = { String v ->
+    def other = v.tokenize('.').collect { it as int }
+    for (int i = 0; i < 3; i++) {
+        int a = i < parts.size() ? parts[i] : 0
+        int b = i < other.size() ? other[i] : 0
+        if (a != b) return a > b
+    }
+    return true
+}
+
+tasks.named('processResources', ProcessResources) {
+    def out = destinationDir
+    inputs.property 'convertFor', mc
+    inputs.file(rootProject.file('gradle/convert-resources.gradle'))
+
+    doLast {
+        def jsonFiles = { String path ->
+            def dir = new File(out, path)
+            def found = []
+            if (dir.exists()) dir.eachFileRecurse(groovy.io.FileType.FILES) { if (it.name.endsWith('.json')) found << it }
+            return found
+        }
+        def rewrite = { File f, Closure change ->
+            def json = new groovy.json.JsonSlurper().parse(f, 'UTF-8')
+            change(json)
+            f.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(json)), 'UTF-8')
+        }
+        def compact = { Object ingredient -> ingredient.tag ? '#' + ingredient.tag : ingredient.item }
+
+        // 1.21.2 turned ingredients into plain strings
+        if (atLeast('1.21.2')) {
+            jsonFiles("data/${modId}/recipe").each { file ->
+                rewrite(file) { recipe ->
+                    if (recipe.containsKey('ingredient')) recipe.ingredient = compact(recipe.ingredient)
+                    if (recipe.containsKey('key')) recipe.key = recipe.key.collectEntries { k, v -> [(k): compact(v)] }
+                }
+            }
+        }
+        // 26.3 renamed the recipe_unlocked condition from "recipe" to "recipes"
+        if (atLeast('26.3')) {
+            jsonFiles("data/${modId}/advancement").each { file ->
+                rewrite(file) { advancement ->
+                    advancement.criteria.values().each { criterion ->
+                        if (criterion.trigger == 'minecraft:recipe_unlocked') {
+                            criterion.conditions.recipes = criterion.conditions.remove('recipe')
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

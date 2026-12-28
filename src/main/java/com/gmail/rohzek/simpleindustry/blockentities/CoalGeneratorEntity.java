@@ -12,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.state.BlockState;
+//? if <1.21.9
 import net.neoforged.neoforge.energy.IEnergyStorage;
 //? if >=1.21.9
 /*import net.neoforged.neoforge.transfer.energy.EnergyHandler;*/

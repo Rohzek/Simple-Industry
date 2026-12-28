@@ -95,7 +95,8 @@ public class SelfTest
 		
 		if (machine(level, CHARGER).energy.amount() <= 0) failures.add("the battery did not charge");
 		int left = machine(level, SUPPLY).energy.amount();
-		if (left != 100_000 - 2000) failures.add("the supply battery holds " + left + " FE instead of 98000");
+		// 2000 FE for the one gold ore, plus the pulverizer's 10000 FE buffer refilled
+		if (left != 100_000 - 12_000) failures.add("the supply battery holds " + left + " FE instead of 88000");
 		
 		BlockState wire = level.getBlockState(GENERATOR.east());
 		if (!wire.getValue(BlockStateProperties.WEST) || !wire.getValue(BlockStateProperties.EAST) 

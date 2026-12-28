@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+//? if <1.21.9
 import net.neoforged.neoforge.energy.IEnergyStorage;
 //? if >=1.21.9
 /*import net.neoforged.neoforge.transfer.energy.EnergyHandler;*/

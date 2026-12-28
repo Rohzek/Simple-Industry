@@ -22,6 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+//? if <1.21.9
 import net.neoforged.neoforge.energy.IEnergyStorage;
 //? if >=1.21.9
 /*import net.neoforged.neoforge.transfer.energy.EnergyHandler;*/
@@ -113,9 +114,9 @@ public abstract class MachineBlockEntity extends BlockEntity implements WorldlyC
 		items.clear();
 		ContainerHelper.loadAllItems(tag, items, registries);
 		//? if >=1.21.5 {
-		/^energy.setAmount(tag.getIntOr("energy", 0));
+		/*energy.setAmount(tag.getIntOr("energy", 0));
 		loadProcessTime(tag.getIntOr("time", 0));
-		^///?} else {
+		*///?} else {
 		energy.setAmount(tag.getInt("energy"));
 		loadProcessTime(tag.getInt("time"));
 		//?}

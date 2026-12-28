@@ -1,3 +1,11 @@
 {
-  "itemGroup.simpleindustry": "Simple Ore Generation"
+  "itemGroup.simpleindustry": "Simple Industry",
+  "block.simpleindustry.coal_generator": "Coal Generator",
+  "block.simpleindustry.battery": "Battery",
+  "block.simpleindustry.pulverizer": "Pulverizer",
+  "block.simpleindustry.electric_smelter": "Electric Smelter",
+  "block.simpleindustry.cable": "Copper Wire",
+  "item.simpleindustry.iron_dust": "Iron Dust",
+  "item.simpleindustry.gold_dust": "Gold Dust",
+  "item.simpleindustry.copper_dust": "Copper Dust"
 }

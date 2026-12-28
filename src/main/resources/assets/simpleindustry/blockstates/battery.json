@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "simpleindustry:block/battery"
+    },
+    "facing=south": {
+      "model": "simpleindustry:block/battery",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "simpleindustry:block/battery",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "simpleindustry:block/battery",
+      "y": 270
+    },
+    "facing=up": {
+      "model": "simpleindustry:block/battery",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "simpleindustry:block/battery",
+      "x": 90
+    }
+  }
+}

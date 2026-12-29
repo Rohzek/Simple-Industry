@@ -9,6 +9,7 @@ import com.gmail.rohzek.simpleindustry.blocks.CableBlock;
 import com.gmail.rohzek.simpleindustry.blocks.SIBlocks;
 import com.gmail.rohzek.simpleindustry.items.SIComponents;
 import com.gmail.rohzek.simpleindustry.items.SIItems;
+import com.gmail.rohzek.simpleindustry.items.TierItem;
 import com.gmail.rohzek.simpleindustry.items.WrenchItem;
 import com.gmail.rohzek.simpleindustry.lib.DeferredRegistration;
 
@@ -157,6 +158,10 @@ public class SelfTest
 	/** Smithing keeps the charge, upgraded blocks drop upgraded items, and the wrench turns them. */
 	private static void checkUpgrades(ServerLevel level, List<String> failures) 
 	{
+		for (Block block : List.of(SIBlocks.GENERATOR.get(), SIBlocks.BATTERY.get(), SIBlocks.PULVERIZER.get(), SIBlocks.ELECTRIC_SMELTER.get())) 
+		{
+			if (block.asItem() instanceof TierItem) failures.add(block + " gives the upgraded item " + block.asItem());
+		}
 		ItemStack charged = new ItemStack(SIBlocks.BATTERY.get());
 		charged.set(SIComponents.ENERGY.get(), 1234);
 		SmithingRecipeInput input = new SmithingRecipeInput(new ItemStack(Items.IRON_INGOT), charged, new ItemStack(SIItems.BATTERY_CELL.get()));
@@ -167,9 +172,7 @@ public class SelfTest
 		//?}
 		if (recipe.isEmpty()) 
 		{
-			String loaded = level.getServer().getRecipeManager().getRecipes().stream().map(holder -> holder.id().toString())
-					.filter(name -> name.contains("simpleindustry")).sorted().collect(java.util.stream.Collectors.joining(", "));
-			failures.add("no smithing recipe for the battery upgrade. Input " + input + ". Loaded: " + loaded);
+			failures.add("no smithing recipe for the battery upgrade");
 			return;
 		}
 		//? if >=26.1 {

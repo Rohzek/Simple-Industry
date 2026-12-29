@@ -22,4 +22,4 @@ pkill -f 'net.neoforged.devlaunch.Main' || true
 wait "$pid" || true
 grep -E 'SELFTEST' "$log"
 if grep -E -A4 "(Parsing error loading|Couldn't parse data file|Couldn't load tag|Couldn't load advancements?|Exception loading blockstate)" "$log" | grep -m10 -B2 -A2 'simpleindustry'; then exit 1; fi
-grep -q 'SELFTEST PASS' "$log" || { grep -iE -A3 'recipe|battery_mk' "$log" | grep -vE 'REGISTR|Masking|GameLocator' | head -60; exit 1; }
+grep -q 'SELFTEST PASS' "$log"

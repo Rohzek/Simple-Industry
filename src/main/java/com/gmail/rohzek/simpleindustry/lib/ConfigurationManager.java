@@ -8,12 +8,16 @@ public class ConfigurationManager
     public static final General GENERAL = new General(BUILDER);
     public static final ModConfigSpec spec = BUILDER.build();
     
+    public enum UpgradeSource { BOTH, CRAFT, LOOT }
+    
     public static class General 
     {
     	public final ModConfigSpec.ConfigValue<Boolean> isDebug;
     	public final ModConfigSpec.IntValue dustPerOre;
     	public final ModConfigSpec.IntValue dustPerRaw;
     	public final ModConfigSpec.IntValue generatorOutput;
+    	public final ModConfigSpec.IntValue diamondPerOre, emeraldPerOre, lapisPerOre, redstonePerOre;
+    	public final ModConfigSpec.EnumValue<UpgradeSource> upgradeSource;
     	
     	public General(ModConfigSpec.Builder builder)
         {
@@ -33,8 +37,17 @@ public class ConfigurationManager
                     .defineInRange("dustPerRaw", 2, 1, 64);
             
             generatorOutput = builder
-                    .comment("FE per tick made by the coal generator [default:40]")
+                    .comment("FE per tick made by the generator [default:40]")
                     .defineInRange("generatorOutput", 40, 1, 10000);
+
+            diamondPerOre = builder.comment("Diamonds from pulverizing one ore block [default:2]").defineInRange("diamondPerOre", 2, 1, 64);
+            emeraldPerOre = builder.comment("Emeralds from pulverizing one ore block [default:2]").defineInRange("emeraldPerOre", 2, 1, 64);
+            lapisPerOre = builder.comment("Lapis from pulverizing one ore block [default:12]").defineInRange("lapisPerOre", 12, 1, 64);
+            redstonePerOre = builder.comment("Redstone from pulverizing one ore block [default:8]").defineInRange("redstonePerOre", 8, 1, 64);
+            
+            upgradeSource = builder
+                    .comment("How efficiency upgrades are obtained: BOTH, CRAFT or LOOT. Takes effect on /reload or restart [default:BOTH]")
+                    .defineEnum("upgradeSource", UpgradeSource.BOTH);
 
             builder.pop();
         }

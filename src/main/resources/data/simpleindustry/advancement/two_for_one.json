@@ -1,0 +1,54 @@
+{
+  "display": {
+    "icon": {
+      "id": "simpleindustry:iron_dust"
+    },
+    "title": {
+      "translate": "advancements.simpleindustry.two_for_one.title"
+    },
+    "description": {
+      "translate": "advancements.simpleindustry.two_for_one.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "iron_dust": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    },
+    "gold_dust": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    },
+    "copper_dust": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "iron_dust",
+      "gold_dust",
+      "copper_dust"
+    ]
+  ],
+  "parent": "simpleindustry:crush_it"
+}

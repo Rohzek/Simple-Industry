@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "simpleindustry:efficiency_upgrade"
+    },
+    "title": {
+      "translate": "advancements.simpleindustry.fine_tuning.title"
+    },
+    "description": {
+      "translate": "advancements.simpleindustry.fine_tuning.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "efficiency_upgrade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "efficiency_upgrade"
+    ]
+  ],
+  "parent": "simpleindustry:hands_off"
+}

@@ -56,12 +56,6 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu>
 			graphics.fill(x + slot.x, y + slot.y, x + slot.x + 16, y + slot.y + 16, 0xFF8B8B8B);
 		}
 		
-		// Energy bar
-		int capacity = Math.max(1, menu.capacity());
-		int filled = (int) (50L * menu.energy() / capacity);
-		graphics.fill(x + 10, y + 17, x + 22, y + 69, 0xFF373737);
-		graphics.fill(x + 11, y + 68 - filled, x + 21, y + 68, 0xFFD03020);
-		
 		// Progress (or remaining fuel) bar
 		if (menu.progressMax() > 0) 
 		{
@@ -69,6 +63,21 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu>
 			graphics.fill(x + 80, y + 39, x + 104, y + 45, 0xFF555555);
 			graphics.fill(x + 80, y + 39, x + 80 + width, y + 45, 0xFFFFFFFF);
 		}
+		
+		if (menu.capacity() == 0) 
+		{
+			// No FE: show the fuel left beside the fuel slot
+			int flame = 14 * menu.burn() / 1000;
+			graphics.fill(x + 40, y + 54, x + 46, y + 68, 0xFF373737);
+			graphics.fill(x + 40, y + 68 - flame, x + 46, y + 68, 0xFFFF9020);
+			return;
+		}
+		
+		// Energy bar
+		int capacity = Math.max(1, menu.capacity());
+		int filled = (int) (50L * menu.energy() / capacity);
+		graphics.fill(x + 10, y + 17, x + 22, y + 69, 0xFF373737);
+		graphics.fill(x + 11, y + 68 - filled, x + 21, y + 68, 0xFFD03020);
 		
 		String stored = menu.energy() + " / " + menu.capacity() + " FE";
 		//? if >=26.1 {

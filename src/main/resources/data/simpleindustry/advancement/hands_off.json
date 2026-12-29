@@ -1,0 +1,45 @@
+{
+  "display": {
+    "icon": {
+      "id": "simpleindustry:pulverizer"
+    },
+    "title": {
+      "translate": "advancements.simpleindustry.hands_off.title"
+    },
+    "description": {
+      "translate": "advancements.simpleindustry.hands_off.description"
+    },
+    "frame": "goal"
+  },
+  "criteria": {
+    "pulverizer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    },
+    "electric_smelter": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "pulverizer"
+    ],
+    [
+      "electric_smelter"
+    ]
+  ],
+  "parent": "simpleindustry:wired"
+}

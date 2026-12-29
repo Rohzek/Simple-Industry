@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "simpleindustry:generator"
+    },
+    "title": {
+      "translate": "advancements.simpleindustry.power_up.title"
+    },
+    "description": {
+      "translate": "advancements.simpleindustry.power_up.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "generator": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "generator"
+    ]
+  ],
+  "parent": "simpleindustry:two_for_one"
+}

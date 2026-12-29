@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "simpleindustry:craftable_upgrades"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GRG",
+    "RDR",
+    "GRG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "simpleindustry:efficiency_upgrade",
+    "count": 1
+  }
+}

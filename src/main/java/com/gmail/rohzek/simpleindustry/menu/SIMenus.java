@@ -15,7 +15,8 @@ public class SIMenus
 {
 	private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(BuiltInRegistries.MENU, Reference.MODID);
 	
-	public static final Supplier<MenuType<MachineMenu>> COAL_GENERATOR = menu("coal_generator", MachineType.COAL_GENERATOR);
+	public static final Supplier<MenuType<MachineMenu>> GENERATOR = menu("generator", MachineType.GENERATOR);
+	public static final Supplier<MenuType<MachineMenu>> FUEL_PULVERIZER = menu("fuel_pulverizer", MachineType.FUEL_PULVERIZER);
 	public static final Supplier<MenuType<MachineMenu>> BATTERY = menu("battery", MachineType.BATTERY);
 	public static final Supplier<MenuType<MachineMenu>> PULVERIZER = menu("pulverizer", MachineType.PULVERIZER);
 	public static final Supplier<MenuType<MachineMenu>> ELECTRIC_SMELTER = menu("electric_smelter", MachineType.ELECTRIC_SMELTER);
@@ -29,7 +30,8 @@ public class SIMenus
 	{
 		return switch (type) 
 		{
-			case COAL_GENERATOR -> COAL_GENERATOR.get();
+			case GENERATOR -> GENERATOR.get();
+			case FUEL_PULVERIZER -> FUEL_PULVERIZER.get();
 			case BATTERY -> BATTERY.get();
 			case PULVERIZER -> PULVERIZER.get();
 			case ELECTRIC_SMELTER -> ELECTRIC_SMELTER.get();

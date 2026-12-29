@@ -14,7 +14,7 @@
     "has_recipe": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "simpleindustry:coal_generator"
+        "recipe": "simpleindustry:wrench"
       }
     }
   },
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "simpleindustry:coal_generator"
+      "simpleindustry:wrench"
     ]
   }
 }

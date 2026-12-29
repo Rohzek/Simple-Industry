@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "simpleindustry:coal_generator"
+          "name": "simpleindustry:fuel_pulverizer"
         }
       ],
       "conditions": [

@@ -1,0 +1,56 @@
+{
+  "display": {
+    "icon": {
+      "id": "simpleindustry:fuel_pulverizer"
+    },
+    "title": {
+      "translate": "advancements.simpleindustry.root.title"
+    },
+    "description": {
+      "translate": "advancements.simpleindustry.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "minecraft_raw_iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    },
+    "minecraft_raw_copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    },
+    "minecraft_raw_gold": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "minecraft_raw_iron",
+      "minecraft_raw_copper",
+      "minecraft_raw_gold"
+    ]
+  ]
+}

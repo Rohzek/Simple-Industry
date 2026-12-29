@@ -40,13 +40,16 @@ public abstract class ProcessingEntity extends MachineBlockEntity
 			return;
 		}
 		
-		if (energy.amount() < ENERGY_PER_TICK) 
+		// The efficiency upgrade saves a quarter of the power
+		int cost = tier() > 0 ? ENERGY_PER_TICK * 3 / 4 : ENERGY_PER_TICK;
+		
+		if (energy.amount() < cost) 
 		{
 			setLit(false);
 			return;
 		}
 		
-		energy.setAmount(energy.amount() - ENERGY_PER_TICK);
+		energy.setAmount(energy.amount() - cost);
 		setLit(true);
 		
 		if (++time >= TICKS) 
@@ -57,6 +60,13 @@ public abstract class ProcessingEntity extends MachineBlockEntity
 			input.shrink(1);
 		}
 		setChanged();
+	}
+	
+	/** Stops hoppers feeding in things the machine cannot use. */
+	@Override
+	public boolean canPlaceItem(int slot, ItemStack stack) 
+	{
+		return slot == 0 && level != null && !level.isClientSide() && !result(stack).isEmpty();
 	}
 	
 	@Override public int progress() { return time; }

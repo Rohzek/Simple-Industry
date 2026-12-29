@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class MachineMenu extends AbstractContainerMenu
 {
-	public static final int DATA_COUNT = 6;
+	public static final int DATA_COUNT = 7;
 	
 	private final Container container;
 	private final ContainerData data;
@@ -33,7 +33,9 @@ public class MachineMenu extends AbstractContainerMenu
 		this.data = data;
 		this.machineSlots = type.slots;
 		
-		if (machineSlots > 0) addSlot(new Slot(container, 0, 56, 34) 
+		// The fuel pulverizer is laid out like a furnace: input on top, fuel below
+		boolean furnaceLike = machineSlots == 3;
+		if (machineSlots > 0) addSlot(new Slot(container, 0, 56, furnaceLike ? 17 : 34) 
 		{
 			@Override
 			public boolean mayPlace(ItemStack stack) 
@@ -48,6 +50,15 @@ public class MachineMenu extends AbstractContainerMenu
 			public boolean mayPlace(ItemStack stack) 
 			{
 				return false;
+			}
+		});
+		
+		if (furnaceLike) addSlot(new Slot(container, 2, 56, 53) 
+		{
+			@Override
+			public boolean mayPlace(ItemStack stack) 
+			{
+				return container.canPlaceItem(2, stack);
 			}
 		});
 		
@@ -75,6 +86,7 @@ public class MachineMenu extends AbstractContainerMenu
 	public int capacity() { return combined(2); }
 	public int progress() { return data.get(4); }
 	public int progressMax() { return data.get(5); }
+	public int burn() { return data.get(6); }
 	
 	@Override
 	public ItemStack quickMoveStack(Player player, int index) 
@@ -89,7 +101,7 @@ public class MachineMenu extends AbstractContainerMenu
 		{
 			if (!moveItemStackTo(stack, machineSlots, slots.size(), true)) return ItemStack.EMPTY;
 		}
-		else if (machineSlots == 0 || !moveItemStackTo(stack, 0, 1, false)) 
+		else if (machineSlots == 0 || !(moveItemStackTo(stack, 0, 1, false) || machineSlots == 3 && moveItemStackTo(stack, 2, 3, false))) 
 		{
 			return ItemStack.EMPTY;
 		}

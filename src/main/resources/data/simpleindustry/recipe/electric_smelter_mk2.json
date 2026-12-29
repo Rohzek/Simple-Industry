@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:redstone"
+  },
+  "base": {
+    "item": "simpleindustry:electric_smelter"
+  },
+  "addition": {
+    "item": "simpleindustry:efficiency_upgrade"
+  },
+  "result": {
+    "id": "simpleindustry:electric_smelter_mk2",
+    "count": 1
+  }
+}

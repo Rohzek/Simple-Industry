@@ -14,7 +14,7 @@
       "item": "minecraft:iron_ingot"
     },
     "M": {
-      "item": "minecraft:piston"
+      "item": "simpleindustry:fuel_pulverizer"
     },
     "R": {
       "item": "minecraft:redstone"

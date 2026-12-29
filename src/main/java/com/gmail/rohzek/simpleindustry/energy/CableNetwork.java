@@ -8,6 +8,7 @@ import java.util.Set;
 
 import javax.annotation.Nullable;
 
+import com.gmail.rohzek.simpleindustry.blockentities.BatteryEntity;
 import com.gmail.rohzek.simpleindustry.blocks.CableBlock;
 
 import net.minecraft.core.BlockPos;
@@ -39,6 +40,11 @@ public class CableNetwork
 	private static List<Target> targets(Level level, BlockPos start, @Nullable BlockPos source) 
 	{
 		List<Target> targets = new ArrayList<>();
+		Set<BlockPos> own = new HashSet<>();
+		if (source != null && level.getBlockEntity(source) instanceof BatteryEntity battery) 
+		{
+			battery.bank().forEach(member -> own.add(member.getBlockPos()));
+		}
 		Set<BlockPos> visited = new HashSet<>();
 		ArrayDeque<BlockPos> queue = new ArrayDeque<>();
 		visited.add(start);
@@ -55,7 +61,7 @@ public class CableNetwork
 				{
 					if (visited.add(next)) queue.add(next);
 				}
-				else if (!next.equals(source) && Power.hasEnergy(level, next, direction.getOpposite())) 
+				else if (!next.equals(source) && !own.contains(next) && Power.hasEnergy(level, next, direction.getOpposite())) 
 				{
 					targets.add(new Target(next, direction.getOpposite()));
 				}

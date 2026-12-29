@@ -5,10 +5,12 @@ import org.slf4j.Logger;
 import com.gmail.rohzek.simpleindustry.blockentities.SIBlockEntities;
 import com.gmail.rohzek.simpleindustry.blocks.SIBlocks;
 import com.gmail.rohzek.simpleindustry.energy.SICapabilities;
+import com.gmail.rohzek.simpleindustry.items.SIComponents;
 import com.gmail.rohzek.simpleindustry.items.SIItems;
 import com.gmail.rohzek.simpleindustry.lib.ConfigurationManager;
 import com.gmail.rohzek.simpleindustry.lib.DeferredRegistration;
 import com.gmail.rohzek.simpleindustry.lib.Reference;
+import com.gmail.rohzek.simpleindustry.loot.UpgradeLoot;
 import com.gmail.rohzek.simpleindustry.menu.SIMenus;
 import com.mojang.logging.LogUtils;
 
@@ -16,6 +18,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(Reference.MODID)
 public class SimpleIndustry 
@@ -24,13 +27,16 @@ public class SimpleIndustry
 	
 	public SimpleIndustry(IEventBus modEventBus, ModContainer modContainer)
 	{
+		SIComponents.register();
 		SIItems.register();
 		SIBlocks.register();
 		SIBlockEntities.register();
 		SIMenus.register();
+		DeferredRegistration.add(UpgradeLoot.CONDITIONS);
 		DeferredRegistration.register(modEventBus);
 		
 		modEventBus.addListener(SICapabilities::register);
+		NeoForge.EVENT_BUS.addListener(UpgradeLoot::addToChests);
 
 		// Register configuration file
 		//? if >=26.3 {

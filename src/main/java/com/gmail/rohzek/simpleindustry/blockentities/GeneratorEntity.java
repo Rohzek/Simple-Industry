@@ -1,0 +1,90 @@
+package com.gmail.rohzek.simpleindustry.blockentities;
+
+import javax.annotation.Nullable;
+
+import com.gmail.rohzek.simpleindustry.blocks.MachineType;
+import com.gmail.rohzek.simpleindustry.energy.Power;
+import com.gmail.rohzek.simpleindustry.lib.ConfigurationManager;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.state.BlockState;
+//? if <1.21.9
+import net.neoforged.neoforge.energy.IEnergyStorage;
+//? if >=1.21.9
+/*import net.neoforged.neoforge.transfer.energy.EnergyHandler;*/
+
+/** Burns anything a furnace would burn. Fuel lasts half as long as in a furnace; each upgrade adds a quarter of that back. */
+public class GeneratorEntity extends MachineBlockEntity
+{
+	private static final int OUTPUT_PER_SIDE = 256;
+	
+	private int burnTime, burnDuration;
+	
+	public GeneratorEntity(BlockPos pos, BlockState state) 
+	{
+		super(SIBlockEntities.GENERATOR.get(), MachineType.GENERATOR, 20_000, pos, state);
+	}
+	
+	@Override
+	public void serverTick() 
+	{
+		int rate = ConfigurationManager.GENERAL.generatorOutput.get();
+		// A full generator holds on to its fuel until there is room again
+		boolean room = energy.amount() < energy.capacity();
+		
+		if (burnTime <= 0 && room) 
+		{
+			ItemStack fuel = items.get(0);
+			int time = Fuel.burnTime(this, fuel);
+			if (time > 0) 
+			{
+				burnTime = burnDuration = Math.max(1, time * (4 + tier()) / 8);
+				Fuel.consume(this, 0);
+			}
+		}
+		
+		if (burnTime > 0 && room) 
+		{
+			burnTime--;
+			energy.setAmount(energy.amount() + rate);
+		}
+		setLit(burnTime > 0 && room);
+		
+		for (Direction direction : Direction.values()) 
+		{
+			int offered = Math.min(energy.amount(), OUTPUT_PER_SIDE);
+			int taken = Power.offer(level, worldPosition.relative(direction), direction.getOpposite(), offered);
+			if (taken > 0) energy.setAmount(energy.amount() - taken);
+		}
+	}
+	
+	@Override
+	//? if >=1.21.9 {
+	/*public EnergyHandler energyFor(@Nullable Direction side) 
+	*///?} else {
+	public IEnergyStorage energyFor(@Nullable Direction side) 
+	//?}
+	{
+		return energy.view(false, true);
+	}
+	
+	@Override public int progress() { return burnTime * 1000 / Math.max(1, burnDuration); }
+	@Override public int progressMax() { return 1000; }
+	@Override protected int savedFuel() { return burnTime; }
+	@Override protected void loadFuel(int fuel) { burnTime = burnDuration = fuel; }
+	
+	@Override
+	public boolean canPlaceItem(int slot, ItemStack stack) 
+	{
+		return level != null && !level.isClientSide() && Fuel.burnTime(this, stack) > 0;
+	}
+	
+	@Override
+	public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) 
+	{
+		return stack.is(Items.BUCKET);
+	}
+}

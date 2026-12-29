@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:iron_ingot"
+  },
+  "base": {
+    "item": "simpleindustry:battery_mk3"
+  },
+  "addition": {
+    "item": "simpleindustry:battery_cell"
+  },
+  "result": {
+    "id": "simpleindustry:battery_mk4",
+    "count": 1
+  }
+}

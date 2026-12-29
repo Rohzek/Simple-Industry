@@ -42,6 +42,11 @@ import net.neoforged.neoforge.energy.IEnergyStorage;
 		return getCapacityAsInt();
 	}
 	
+	public void setCapacity(int size) 
+	{
+		capacity = maxInsert = maxExtract = size;
+	}
+	
 	public EnergyHandler view(boolean in, boolean out) 
 	{
 		Buffer buffer = this;
@@ -83,6 +88,11 @@ public class Buffer extends EnergyStorage
 	public int capacity() 
 	{
 		return capacity;
+	}
+	
+	public void setCapacity(int size) 
+	{
+		capacity = maxReceive = maxExtract = size;
 	}
 	
 	public IEnergyStorage view(boolean in, boolean out) 

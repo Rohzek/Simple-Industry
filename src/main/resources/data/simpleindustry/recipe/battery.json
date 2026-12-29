@@ -14,7 +14,7 @@
       "item": "minecraft:redstone"
     },
     "C": {
-      "item": "minecraft:copper_ingot"
+      "item": "simpleindustry:battery_cell"
     },
     "B": {
       "item": "minecraft:redstone_block"

@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "simpleindustry:generator_mk4"
+    },
+    "title": {
+      "translate": "advancements.simpleindustry.peak_industry.title"
+    },
+    "description": {
+      "translate": "advancements.simpleindustry.peak_industry.description"
+    },
+    "frame": "challenge"
+  },
+  "criteria": {
+    "generator_mk4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "generator_mk4"
+    ]
+  ],
+  "parent": "simpleindustry:fine_tuning"
+}

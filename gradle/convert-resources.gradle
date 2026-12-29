@@ -35,8 +35,18 @@ tasks.named('processResources', ProcessResources) {
         if (atLeast('1.21.2')) {
             jsonFiles("data/${modId}/recipe").each { file ->
                 rewrite(file) { recipe ->
+                    ['template', 'base', 'addition'].each { if (recipe.containsKey(it)) recipe[it] = compact(recipe[it]) }
                     if (recipe.containsKey('ingredient')) recipe.ingredient = compact(recipe.ingredient)
                     if (recipe.containsKey('key')) recipe.key = recipe.key.collectEntries { k, v -> [(k): compact(v)] }
+                }
+            }
+        }
+        // 1.21.5 shortened advancement background paths
+        if (atLeast('1.21.5')) {
+            jsonFiles("data/${modId}/advancement").each { file ->
+                rewrite(file) { advancement ->
+                    def background = advancement.display?.background
+                    if (background) advancement.display.background = background.replace('textures/', '').replace('.png', '')
                 }
             }
         }
@@ -45,7 +55,7 @@ tasks.named('processResources', ProcessResources) {
             jsonFiles("data/${modId}/advancement").each { file ->
                 rewrite(file) { advancement ->
                     advancement.criteria.values().each { criterion ->
-                        if (criterion.trigger == 'minecraft:recipe_unlocked') {
+                        if (criterion.trigger == 'minecraft:recipe_unlocked' && criterion.conditions.containsKey('recipe')) {
                             criterion.conditions.recipes = criterion.conditions.remove('recipe')
                         }
                     }

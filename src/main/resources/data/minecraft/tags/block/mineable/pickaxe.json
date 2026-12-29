@@ -1,9 +1,10 @@
 {
   "values": [
-    "simpleindustry:coal_generator",
+    "simpleindustry:generator",
     "simpleindustry:battery",
     "simpleindustry:pulverizer",
     "simpleindustry:electric_smelter",
+    "simpleindustry:fuel_pulverizer",
     "simpleindustry:cable"
   ]
 }

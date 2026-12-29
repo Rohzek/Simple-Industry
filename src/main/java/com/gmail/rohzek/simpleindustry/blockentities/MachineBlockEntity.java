@@ -5,6 +5,9 @@ import javax.annotation.Nullable;
 import com.gmail.rohzek.simpleindustry.blocks.MachineBlock;
 import com.gmail.rohzek.simpleindustry.blocks.MachineType;
 import com.gmail.rohzek.simpleindustry.energy.Buffer;
+import com.gmail.rohzek.simpleindustry.items.SIComponents;
+import com.gmail.rohzek.simpleindustry.items.SIItems;
+import com.gmail.rohzek.simpleindustry.items.TierItem;
 import com.gmail.rohzek.simpleindustry.menu.MachineMenu;
 
 import net.minecraft.core.BlockPos;
@@ -50,6 +53,37 @@ public abstract class MachineBlockEntity extends BlockEntity implements WorldlyC
 	
 	public abstract void serverTick();
 	
+	// Upgrades
+	
+	private int tier;
+	
+	public int tier() { return tier; }
+	
+	public void setTier(int tier) 
+	{
+		this.tier = Math.max(0, Math.min(tier, machine.maxTier));
+		onTierChanged();
+		setChanged();
+	}
+	
+	protected void onTierChanged() {}
+	
+	/** This machine as an item, keeping its tier and stored FE. */
+	public ItemStack asItem(int count) 
+	{
+		ItemStack stack = new ItemStack(SIItems.tierItem((MachineBlock) getBlockState().getBlock(), tier), count);
+		if (energy.amount() > 0) stack.set(SIComponents.ENERGY.get(), energy.amount());
+		return stack;
+	}
+	
+	/** The other way round, when the item is placed. */
+	public void readItem(ItemStack stack) 
+	{
+		setTier(stack.getItem() instanceof TierItem item ? item.tier : 0);
+		energy.setAmount(stack.getOrDefault(SIComponents.ENERGY.get(), 0));
+		setChanged();
+	}
+	
 	/** The FE access other blocks get on the given side. */
 	//? if >=1.21.9 {
 	/*public EnergyHandler energyFor(@Nullable Direction side) 
@@ -59,6 +93,13 @@ public abstract class MachineBlockEntity extends BlockEntity implements WorldlyC
 	{
 		return energy.view(true, false);
 	}
+	
+	/** What the GUI shows. A battery reports its whole bank. */
+	protected int shownEnergy() { return energy.amount(); }
+	protected int shownCapacity() { return energy.capacity(); }
+	
+	/** Remaining fuel, out of 1000, for machines with their own fuel slot. */
+	protected int burnShown() { return 0; }
 	
 	/** Current and maximum for the progress bar in the GUI. */
 	public int progress() { return 0; }
@@ -77,6 +118,8 @@ public abstract class MachineBlockEntity extends BlockEntity implements WorldlyC
 	
 	protected int processTime() { return 0; }
 	protected void loadProcessTime(int time) {}
+	protected int savedFuel() { return 0; }
+	protected void loadFuel(int fuel) {}
 	
 	//? if >=1.21.6 {
 	/*@Override
@@ -84,8 +127,10 @@ public abstract class MachineBlockEntity extends BlockEntity implements WorldlyC
 	{
 		super.saveAdditional(output);
 		ContainerHelper.saveAllItems(output, items);
+		output.putInt("tier", tier);
 		output.putInt("energy", energy.amount());
 		output.putInt("time", processTime());
+		output.putInt("fuel", savedFuel());
 	}
 	
 	@Override
@@ -94,8 +139,10 @@ public abstract class MachineBlockEntity extends BlockEntity implements WorldlyC
 		super.loadAdditional(input);
 		items.clear();
 		ContainerHelper.loadAllItems(input, items);
+		setTier(input.getIntOr("tier", 0));
 		energy.setAmount(input.getIntOr("energy", 0));
 		loadProcessTime(input.getIntOr("time", 0));
+		loadFuel(input.getIntOr("fuel", 0));
 	}
 	*///?} else {
 	@Override
@@ -103,8 +150,10 @@ public abstract class MachineBlockEntity extends BlockEntity implements WorldlyC
 	{
 		super.saveAdditional(tag, registries);
 		ContainerHelper.saveAllItems(tag, items, registries);
+		tag.putInt("tier", tier);
 		tag.putInt("energy", energy.amount());
 		tag.putInt("time", processTime());
+		tag.putInt("fuel", savedFuel());
 	}
 	
 	@Override
@@ -114,11 +163,15 @@ public abstract class MachineBlockEntity extends BlockEntity implements WorldlyC
 		items.clear();
 		ContainerHelper.loadAllItems(tag, items, registries);
 		//? if >=1.21.5 {
-		/*energy.setAmount(tag.getIntOr("energy", 0));
+		/*setTier(tag.getIntOr("tier", 0));
+		energy.setAmount(tag.getIntOr("energy", 0));
 		loadProcessTime(tag.getIntOr("time", 0));
+		loadFuel(tag.getIntOr("fuel", 0));
 		*///?} else {
+		setTier(tag.getInt("tier"));
 		energy.setAmount(tag.getInt("energy"));
 		loadProcessTime(tag.getInt("time"));
+		loadFuel(tag.getInt("fuel"));
 		//?}
 	}
 	//?}
@@ -133,12 +186,13 @@ public abstract class MachineBlockEntity extends BlockEntity implements WorldlyC
 		{
 			return switch (index) 
 			{
-				case 0 -> energy.amount() & 0xFFFF;
-				case 1 -> energy.amount() >>> 16;
-				case 2 -> energy.capacity() & 0xFFFF;
-				case 3 -> energy.capacity() >>> 16;
+				case 0 -> shownEnergy() & 0xFFFF;
+				case 1 -> shownEnergy() >>> 16;
+				case 2 -> shownCapacity() & 0xFFFF;
+				case 3 -> shownCapacity() >>> 16;
 				case 4 -> progress();
-				default -> progressMax();
+				case 5 -> progressMax();
+				default -> burnShown();
 			};
 		}
 		
@@ -149,7 +203,7 @@ public abstract class MachineBlockEntity extends BlockEntity implements WorldlyC
 	@Override
 	public Component getDisplayName() 
 	{
-		return getBlockState().getBlock().getName();
+		return tier == 0 ? getBlockState().getBlock().getName() : asItem(1).getHoverName();
 	}
 	
 	@Override

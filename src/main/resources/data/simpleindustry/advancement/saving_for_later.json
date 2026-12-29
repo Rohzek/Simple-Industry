@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "simpleindustry:battery"
+    },
+    "title": {
+      "translate": "advancements.simpleindustry.saving_for_later.title"
+    },
+    "description": {
+      "translate": "advancements.simpleindustry.saving_for_later.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "battery": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "battery"
+    ]
+  ],
+  "parent": "simpleindustry:wired"
+}

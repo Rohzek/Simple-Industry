@@ -2,9 +2,9 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "III",
-    "IRI",
-    "CFC"
+    "I",
+    "R",
+    "C"
   ],
   "key": {
     "I": {
@@ -15,13 +15,10 @@
     },
     "C": {
       "item": "minecraft:copper_ingot"
-    },
-    "F": {
-      "item": "minecraft:furnace"
     }
   },
   "result": {
-    "id": "simpleindustry:coal_generator",
+    "id": "simpleindustry:battery_cell",
     "count": 1
   }
 }

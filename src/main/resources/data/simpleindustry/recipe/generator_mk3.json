@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:redstone"
+  },
+  "base": {
+    "item": "simpleindustry:generator_mk2"
+  },
+  "addition": {
+    "item": "simpleindustry:efficiency_upgrade"
+  },
+  "result": {
+    "id": "simpleindustry:generator_mk3",
+    "count": 1
+  }
+}

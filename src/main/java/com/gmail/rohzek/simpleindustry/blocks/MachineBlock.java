@@ -3,10 +3,18 @@ package com.gmail.rohzek.simpleindustry.blocks;
 import com.gmail.rohzek.simpleindustry.blockentities.MachineBlockEntity;
 import com.gmail.rohzek.simpleindustry.blockentities.SIBlockEntities;
 
+import java.util.List;
+
+import javax.annotation.Nullable;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -52,6 +60,21 @@ public abstract class MachineBlock extends Block implements EntityBlock
 	{
 		Direction direction = facing() == BlockStateProperties.FACING ? context.getNearestLookingDirection() : context.getHorizontalDirection();
 		return defaultBlockState().setValue(facing(), direction.getOpposite());
+	}
+	
+	/** The dropped item carries the machine's tier and stored FE. */
+	@Override
+	protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) 
+	{
+		List<ItemStack> drops = super.getDrops(state, params);
+		if (!(params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineBlockEntity machine)) return drops;
+		return drops.stream().map(drop -> drop.is(asItem()) ? machine.asItem(drop.getCount()) : drop).toList();
+	}
+	
+	@Override
+	public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) 
+	{
+		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof MachineBlockEntity machine) machine.readItem(stack);
 	}
 	
 	@Override

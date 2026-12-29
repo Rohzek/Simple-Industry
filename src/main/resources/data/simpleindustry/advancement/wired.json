@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "simpleindustry:cable"
+    },
+    "title": {
+      "translate": "advancements.simpleindustry.wired.title"
+    },
+    "description": {
+      "translate": "advancements.simpleindustry.wired.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "cable": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cable"
+    ]
+  ],
+  "parent": "simpleindustry:power_up"
+}

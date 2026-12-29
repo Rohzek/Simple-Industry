@@ -1,0 +1,32 @@
+{
+  "display": {
+    "icon": {
+      "id": "simpleindustry:fuel_pulverizer"
+    },
+    "title": {
+      "translate": "advancements.simpleindustry.crush_it.title"
+    },
+    "description": {
+      "translate": "advancements.simpleindustry.crush_it.description"
+    },
+    "frame": "task"
+  },
+  "criteria": {
+    "fuel_pulverizer": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "simpleindustry:efficiency_upgrade"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "fuel_pulverizer"
+    ]
+  ],
+  "parent": "simpleindustry:root"
+}

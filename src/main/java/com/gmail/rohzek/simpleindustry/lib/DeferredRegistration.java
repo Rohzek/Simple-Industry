@@ -11,6 +11,7 @@ import net.minecraft.resources.ResourceKey;
 *///?}
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -51,10 +52,19 @@ public class DeferredRegistration
 	
 	public static void register(IEventBus bus)
 	{
+		// The generator was first called coal_generator
+		BLOCKS.addAlias(id("coal_generator"), id("generator"));
+		ITEMS.addAlias(id("coal_generator"), id("generator"));
+
 		BLOCKS.register(bus);
 		ITEMS.register(bus);
 		TABS.register(bus);
 		OTHERS.forEach(register -> register.register(bus));
+	}
+
+	public static ResourceLocation id(String path) 
+	{
+		return ResourceLocation.fromNamespaceAndPath(Reference.MODID, path);
 	}
 
 	public static final Supplier<CreativeModeTab> ITEM_GROUP = TABS.register(Reference.MODID, () -> CreativeModeTab.builder()

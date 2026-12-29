@@ -167,7 +167,9 @@ public class SelfTest
 		//?}
 		if (recipe.isEmpty()) 
 		{
-			failures.add("no smithing recipe for the battery upgrade");
+			String loaded = level.getServer().getRecipeManager().getRecipes().stream().map(holder -> holder.id().toString())
+					.filter(name -> name.contains("simpleindustry")).sorted().collect(java.util.stream.Collectors.joining(", "));
+			failures.add("no smithing recipe for the battery upgrade. Input " + input + ". Loaded: " + loaded);
 			return;
 		}
 		//? if >=26.1 {

@@ -21,7 +21,7 @@ public class SIBlockEntities
 {
 	private static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, Reference.MODID);
 	
-	public static final Supplier<BlockEntityType<CoalGeneratorEntity>> GENERATOR = type("generator", GeneratorEntity::new, SIBlocks.GENERATOR);
+	public static final Supplier<BlockEntityType<GeneratorEntity>> GENERATOR = type("generator", GeneratorEntity::new, SIBlocks.GENERATOR);
 	public static final Supplier<BlockEntityType<BatteryEntity>> BATTERY = type("battery", BatteryEntity::new, SIBlocks.BATTERY);
 	public static final Supplier<BlockEntityType<PulverizerEntity>> PULVERIZER = type("pulverizer", PulverizerEntity::new, SIBlocks.PULVERIZER);
 	public static final Supplier<BlockEntityType<ElectricSmelterEntity>> ELECTRIC_SMELTER = type("electric_smelter", ElectricSmelterEntity::new, SIBlocks.ELECTRIC_SMELTER);

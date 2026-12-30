@@ -13,6 +13,11 @@ sourceSets.main.resources {
     exclude("**/*.bbmodel") // BlockBench project files
 }
 
+// Stand-in ore tags for the self test. Only added when it is run, so they never reach the jar
+if (providers.gradleProperty('selftest').getOrElse('false') == 'true') {
+    sourceSets.main.resources.srcDir(rootProject.file('src/selftest/resources'))
+}
+
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
 }

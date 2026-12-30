@@ -12,6 +12,7 @@ import com.gmail.rohzek.simpleindustry.lib.DeferredRegistration;
 import com.gmail.rohzek.simpleindustry.lib.Reference;
 import com.gmail.rohzek.simpleindustry.loot.UpgradeLoot;
 import com.gmail.rohzek.simpleindustry.menu.SIMenus;
+import com.gmail.rohzek.simpleindustry.recipes.SIRecipes;
 import com.mojang.logging.LogUtils;
 
 import net.neoforged.bus.api.IEventBus;
@@ -32,6 +33,7 @@ public class SimpleIndustry
 		SIBlocks.register();
 		SIBlockEntities.register();
 		SIMenus.register();
+		SIRecipes.register();
 		DeferredRegistration.add(UpgradeLoot.CONDITIONS);
 		DeferredRegistration.register(modEventBus);
 		

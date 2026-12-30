@@ -16,7 +16,7 @@ public class ConfigurationManager
     	public final ModConfigSpec.IntValue dustPerOre;
     	public final ModConfigSpec.IntValue dustPerRaw;
     	public final ModConfigSpec.IntValue generatorOutput;
-    	public final ModConfigSpec.IntValue diamondPerOre, emeraldPerOre, lapisPerOre, redstonePerOre;
+    	public final ModConfigSpec.IntValue diamondPerOre, emeraldPerOre, lapisPerOre, redstonePerOre, otherPerOre;
     	public final ModConfigSpec.EnumValue<UpgradeSource> upgradeSource;
     	
     	public General(ModConfigSpec.Builder builder)
@@ -44,6 +44,10 @@ public class ConfigurationManager
             emeraldPerOre = builder.comment("Emeralds from pulverizing one ore block [default:2]").defineInRange("emeraldPerOre", 2, 1, 64);
             lapisPerOre = builder.comment("Lapis from pulverizing one ore block [default:12]").defineInRange("lapisPerOre", 12, 1, 64);
             redstonePerOre = builder.comment("Redstone from pulverizing one ore block [default:8]").defineInRange("redstonePerOre", 8, 1, 64);
+            
+            otherPerOre = builder
+                    .comment("Raw metal or gems from pulverizing one ore block that has no dust of its own, such as another mod's [default:2]")
+                    .defineInRange("otherPerOre", 2, 1, 64);
             
             upgradeSource = builder
                     .comment("How efficiency upgrades are obtained: BOTH, CRAFT or LOOT. Takes effect on /reload or restart [default:BOTH]")

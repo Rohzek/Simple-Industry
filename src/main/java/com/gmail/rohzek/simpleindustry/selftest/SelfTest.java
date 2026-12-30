@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.gmail.rohzek.simpleindustry.SimpleIndustry;
+import com.gmail.rohzek.simpleindustry.blockentities.Crushing;
 import com.gmail.rohzek.simpleindustry.blockentities.MachineBlockEntity;
 import com.gmail.rohzek.simpleindustry.blocks.CableBlock;
 import com.gmail.rohzek.simpleindustry.blocks.SIBlocks;
@@ -16,12 +17,15 @@ import com.gmail.rohzek.simpleindustry.lib.DeferredRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -46,6 +50,9 @@ public class SelfTest
 	private static final BlockPos CRUSHER = new BlockPos(2, 101, 12);
 	private static final BlockPos ELECTRIC = new BlockPos(6, 101, 12);
 	private static final BlockPos BANK = new BlockPos(10, 101, 12);
+	
+	// A vanilla furnace smelting one of the extra dusts
+	private static final BlockPos FURNACE = new BlockPos(2, 101, 16);
 	
 	private static int ticks = -1;
 	
@@ -95,6 +102,10 @@ public class SelfTest
 		place(level, BANK, SIBlocks.BATTERY.get().defaultBlockState());
 		place(level, BANK.east(), SIBlocks.BATTERY.get().defaultBlockState());
 		machine(level, BANK).energy.setAmount(100_000);
+		place(level, FURNACE, Blocks.FURNACE.defaultBlockState());
+		AbstractFurnaceBlockEntity furnace = (AbstractFurnaceBlockEntity) level.getBlockEntity(FURNACE);
+		furnace.setItem(0, new ItemStack(SIItems.dust("tin"), 1));
+		furnace.setItem(1, new ItemStack(Items.COAL, 1));
 		ticks = 0;
 	}
 	
@@ -143,6 +154,8 @@ public class SelfTest
 		int first = machine(level, BANK).energy.amount(), second = machine(level, BANK.east()).energy.amount();
 		if (first != 50_000 || second != 50_000) failures.add("the bank holds " + first + " and " + second + " instead of 50000 each");
 		
+		expect(failures, "vanilla furnace output", ((AbstractFurnaceBlockEntity) level.getBlockEntity(FURNACE)).getItem(2), new ItemStack(Items.BRICK, 1));
+		checkOtherOres(level, failures);
 		checkUpgrades(level, failures);
 		checkAdvancements(level, failures);
 		
@@ -153,6 +166,53 @@ public class SelfTest
 	private static HopperBlockEntity hopper(ServerLevel level, BlockPos pos) 
 	{
 		return (HopperBlockEntity) level.getBlockEntity(pos);
+	}
+	
+	private static void checkOtherOres(ServerLevel level, List<String> failures) 
+	{
+		crush(failures, Items.ANDESITE, false, new ItemStack(SIItems.dust("tin"), 2));
+		crush(failures, Items.FLINT, false, new ItemStack(SIItems.dust("tin"), 2));
+		crush(failures, Items.DIORITE, false, new ItemStack(Items.CLAY_BALL, 2));
+		crush(failures, Items.CLAY_BALL, true, ItemStack.EMPTY);
+		crush(failures, Items.GRANITE, true, new ItemStack(Items.AMETHYST_SHARD, 2));
+		crush(failures, Items.GRANITE, false, ItemStack.EMPTY);
+		crush(failures, Items.DIAMOND_ORE, false, ItemStack.EMPTY);
+		crush(failures, Items.ANCIENT_DEBRIS, true, ItemStack.EMPTY);
+		crush(failures, Items.COAL_ORE, true, ItemStack.EMPTY);
+		
+		smelt(level, failures, "tin", new ItemStack(Items.BRICK));
+		smelt(level, failures, "lead", ItemStack.EMPTY);
+		if (!SIItems.isUseful(SIItems.dust("tin")) || SIItems.isUseful(SIItems.dust("lead"))) failures.add("wrong dusts hidden");
+	}
+	
+	private static void crush(List<String> failures, Item input, boolean gems, ItemStack expected) 
+	{
+		ItemStack actual = Crushing.result(new ItemStack(input), gems);
+		if (!ItemStack.matches(actual, expected)) failures.add("crushing " + input + " gave " + actual + " instead of " + expected);
+	}
+	
+	/** Checks both the furnace and the blast furnace recipe for an extra dust. */
+	private static void smelt(ServerLevel level, List<String> failures, String metal, ItemStack expected) 
+	{
+		SingleRecipeInput input = new SingleRecipeInput(new ItemStack(SIItems.dust(metal)));
+		//? if >=1.21.2 {
+		/*var smelting = level.recipeAccess().getRecipeFor(RecipeType.SMELTING, input, level);
+		var blasting = level.recipeAccess().getRecipeFor(RecipeType.BLASTING, input, level);
+		*///?} else {
+		var smelting = level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, level);
+		var blasting = level.getRecipeManager().getRecipeFor(RecipeType.BLASTING, input, level);
+		//?}
+		//? if >=26.1 {
+		/*ItemStack smelted = smelting.map(holder -> holder.value().assemble(input)).orElse(ItemStack.EMPTY);
+		ItemStack blasted = blasting.map(holder -> holder.value().assemble(input)).orElse(ItemStack.EMPTY);
+		*///?} else {
+		ItemStack smelted = smelting.map(holder -> holder.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+		ItemStack blasted = blasting.map(holder -> holder.value().assemble(input, level.registryAccess())).orElse(ItemStack.EMPTY);
+		//?}
+		if (!ItemStack.matches(smelted, expected) || !ItemStack.matches(blasted, expected)) 
+		{
+			failures.add(metal + " dust smelts to " + smelted + " and blasts to " + blasted + " instead of " + expected);
+		}
 	}
 	
 	/** Smithing keeps the charge, upgraded blocks drop upgraded items, and the wrench turns them. */

@@ -2,12 +2,14 @@ package com.gmail.rohzek.simpleindustry.items;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
 import com.gmail.rohzek.simpleindustry.blocks.MachineBlock;
 import com.gmail.rohzek.simpleindustry.blocks.MachineType;
 import com.gmail.rohzek.simpleindustry.blocks.SIBlocks;
+import com.gmail.rohzek.simpleindustry.lib.CommonTags;
 import com.gmail.rohzek.simpleindustry.lib.DeferredRegistration;
 
 import net.minecraft.world.item.Item;
@@ -20,6 +22,27 @@ public class SIItems
 	public static final DeferredItem<Item> IRON_DUST = DeferredRegistration.ITEMS.registerSimpleItem("iron_dust");
 	public static final DeferredItem<Item> GOLD_DUST = DeferredRegistration.ITEMS.registerSimpleItem("gold_dust");
 	public static final DeferredItem<Item> COPPER_DUST = DeferredRegistration.ITEMS.registerSimpleItem("copper_dust");
+	
+	/** Common modded metals. Their dusts are only shown when a mod provides that metal. */
+	public static final List<String> EXTRA_METALS = List.of("tin", "lead", "silver", "nickel", "zinc", "aluminum", "uranium", "osmium");
+	private static final Map<String, DeferredItem<Item>> EXTRA_DUSTS = new LinkedHashMap<>();
+	
+	static 
+	{
+		EXTRA_METALS.forEach(metal -> EXTRA_DUSTS.put(metal, DeferredRegistration.ITEMS.registerSimpleItem(metal + "_dust")));
+	}
+	
+	public static Item dust(String metal) 
+	{
+		return EXTRA_DUSTS.get(metal).get();
+	}
+	
+	/** False for an extra dust whose metal no installed mod has. */
+	public static boolean isUseful(Item item) 
+	{
+		return EXTRA_DUSTS.entrySet().stream().noneMatch(entry -> entry.getValue().get() == item 
+				&& !CommonTags.exists("ingots/" + entry.getKey()));
+	}
 	
 	// Tools and upgrades
 	public static final DeferredItem<WrenchItem> WRENCH = DeferredRegistration.ITEMS.registerItem("wrench", WrenchItem::new);

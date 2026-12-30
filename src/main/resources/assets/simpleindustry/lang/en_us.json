@@ -45,5 +45,13 @@
   "advancements.simpleindustry.fine_tuning.title": "Fine-Tuning",
   "advancements.simpleindustry.fine_tuning.description": "Get an Efficiency Upgrade",
   "advancements.simpleindustry.peak_industry.title": "Peak Industry",
-  "advancements.simpleindustry.peak_industry.description": "Fully upgrade a Generator"
+  "advancements.simpleindustry.peak_industry.description": "Fully upgrade a Generator",
+  "item.simpleindustry.tin_dust": "Tin Dust",
+  "item.simpleindustry.lead_dust": "Lead Dust",
+  "item.simpleindustry.silver_dust": "Silver Dust",
+  "item.simpleindustry.nickel_dust": "Nickel Dust",
+  "item.simpleindustry.zinc_dust": "Zinc Dust",
+  "item.simpleindustry.aluminum_dust": "Aluminum Dust",
+  "item.simpleindustry.uranium_dust": "Uranium Dust",
+  "item.simpleindustry.osmium_dust": "Osmium Dust"
 }

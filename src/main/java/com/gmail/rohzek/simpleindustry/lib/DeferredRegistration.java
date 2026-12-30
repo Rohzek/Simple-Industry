@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import com.gmail.rohzek.simpleindustry.items.SIItems;
+
 //? if >=1.21.2 {
 /*import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -70,7 +72,8 @@ public class DeferredRegistration
 	public static final Supplier<CreativeModeTab> ITEM_GROUP = TABS.register(Reference.MODID, () -> CreativeModeTab.builder()
 			.title(Component.translatable("itemGroup." + Reference.MODID))
 			.icon(() -> new ItemStack(Blocks.IRON_ORE))
-			.displayItems((params, output) -> ITEMS.getEntries().forEach(entry -> output.accept(entry.get())))
+			.displayItems((params, output) -> ITEMS.getEntries().stream().filter(entry -> SIItems.isUseful(entry.get()))
+					.forEach(entry -> output.accept(entry.get())))
 			.build()
 	);
 }

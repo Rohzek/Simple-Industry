@@ -24,6 +24,7 @@ public class ClientTest
 {
 	private static final Set<Object> DRAWN = new HashSet<>();
 	private static int ticks;
+	private static int waiting;
 	
 	public static void register() 
 	{
@@ -46,7 +47,20 @@ public class ClientTest
 	{
 		Minecraft minecraft = Minecraft.getInstance();
 		MinecraftServer server = minecraft.getSingleplayerServer();
-		if (minecraft.player == null || server == null) return;
+		if (minecraft.player == null || server == null) 
+		{
+			// If the world never opens, the log says what was on screen instead
+			if (++waiting % 600 == 0) 
+			{
+				//? if >=26.2 {
+				/*Object screen = minecraft.gui.screen();
+				*///?} else {
+				Object screen = minecraft.screen;
+				//?}
+				SimpleIndustry.LOGGER.info("CLIENTTEST waiting on {}", screen);
+			}
+			return;
+		}
 		ticks++;
 		
 		List<MachineBlock> machines = machines();

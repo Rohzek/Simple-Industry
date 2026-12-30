@@ -19,7 +19,8 @@ check() { # log, pass marker
     if awk -v bad="$problems" '/^\[/ { flagged = ($0 ~ bad) } !/^\[/ && $0 ~ bad { flagged = 1 }
             flagged && /simpleindustry/ { print; found = 1 } END { exit !found }' "$1" | head -20 | grep .; then exit 1; fi
     if ! grep -q "$2" "$1"; then
-        grep -vE 'GameLocator|Masking|REGISTR' "$1" | grep -E -A6 'ERROR|FATAL|Exception|Caused by' | head -60
+        tail -40 "$1"
+        grep -vE 'GameLocator|Masking|REGISTR|narrator|flite' "$1" | grep -E -A6 'ERROR|FATAL|Exception|Caused by' | head -60
         exit 1
     fi
 }

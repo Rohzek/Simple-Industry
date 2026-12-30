@@ -14,7 +14,7 @@ sourceSets.main.resources {
 }
 
 // Stand-in ore tags for the self test. Only added when it is run, so they never reach the jar
-if (providers.gradleProperty('selftest').getOrElse('false') == 'true') {
+if (providers.gradleProperty('selftest').getOrElse('false') != 'false') {
     sourceSets.main.resources.srcDir(rootProject.file('src/selftest/resources'))
 }
 
@@ -63,6 +63,10 @@ neoForge {
     runs {
         client {
             client()
+            if (providers.gradleProperty('selftest').getOrElse('false') == 'client') {
+                systemProperty 'simpleindustry.selftest', 'client'
+                programArguments.addAll '--quickPlaySingleplayer', 'world'
+            }
 
             // Comma-separated list of namespaces to load gametests from. Empty = all namespaces.
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id

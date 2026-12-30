@@ -47,12 +47,14 @@ public class SimpleIndustry
 		modContainer.registerConfig(ModConfig.Type.COMMON, ConfigurationManager.spec);
 		//?}
 		
-		// Development only: the self test is not included in the released jar
-		if (Boolean.getBoolean("simpleindustry.selftest")) 
+		// Development only: the tests are not included in the released jar
+		String test = System.getProperty("simpleindustry.selftest", "false");
+		if (!test.equals("false")) 
 		{
 			try 
 			{
-				Class.forName("com.gmail.rohzek.simpleindustry.selftest.SelfTest").getMethod("register").invoke(null);
+				String name = test.equals("client") ? "ClientTest" : "SelfTest";
+				Class.forName("com.gmail.rohzek.simpleindustry.selftest." + name).getMethod("register").invoke(null);
 			}
 			catch (ReflectiveOperationException e) 
 			{

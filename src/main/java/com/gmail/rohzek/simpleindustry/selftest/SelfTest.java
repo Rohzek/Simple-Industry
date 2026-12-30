@@ -65,6 +65,12 @@ public class SelfTest
 	private static void started(ServerStartedEvent event) 
 	{
 		ServerLevel level = event.getServer().overworld();
+		// A second start on the same world only checks that everything was saved
+		if (System.getProperty("simpleindustry.selftest").equals("verify")) 
+		{
+			StressTest.start(level, true);
+			return;
+		}
 		level.setChunkForced(0, 0, true);
 		
 		place(level, GENERATOR, SIBlocks.GENERATOR.get().defaultBlockState());
@@ -159,8 +165,16 @@ public class SelfTest
 		checkUpgrades(level, failures);
 		checkAdvancements(level, failures);
 		
-		if (failures.isEmpty()) SimpleIndustry.LOGGER.info("SELFTEST PASS (charger holds {} FE)", machine(level, CHARGER).energy.amount());
-		else SimpleIndustry.LOGGER.error("SELFTEST FAIL: {}", String.join("; ", failures));
+		if (failures.isEmpty()) 
+		{
+			SimpleIndustry.LOGGER.info("Machine checks passed, starting the stress test");
+			StressTest.start(level, false);
+		}
+		else 
+		{
+			SimpleIndustry.LOGGER.error("SELFTEST FAIL: {}", String.join("; ", failures));
+			event.getServer().halt(false);
+		}
 	}
 	
 	private static HopperBlockEntity hopper(ServerLevel level, BlockPos pos) 

@@ -37,7 +37,9 @@ mkdir -p "$run/mods"
 python3 tools/viewer_libraries.py "$mc" "$run/mods"
 mkdir -p "$run/saves"
 cp -r "$run/world" "$run/saves/world"
-timeout 600 xvfb-run -a -s '-screen 0 1280x720x24' ./gradlew ":$mc:runClient" -Pselftest=client -Pviewers=true --console=plain > /tmp/client.log 2>&1 || true
+# 26.3 opens its window through SDL, which needs EGL to find a usable format under Xvfb
+export SDL_VIDEO_FORCE_EGL=$(case "$mc" in 26.3*) echo 1 ;; *) echo 0 ;; esac)
+timeout 600 xvfb-run -a -s "-screen 0 1280x720x24 +extension GLX +render" ./gradlew ":$mc:runClient" -Pselftest=client -Pviewers=true --console=plain > /tmp/client.log 2>&1 || true
 check /tmp/client.log 'CLIENTTEST PASS'
 if grep -q '^jei_version=' "versions/$mc/gradle.properties"; then grep -q 'JEI: [1-9][0-9]* crushing' /tmp/client.log; fi
 grep -m5 -iE 'jade.*(error|fail|exception)|jei.*(error|fail|exception).*simpleindustry' /tmp/client.log || true

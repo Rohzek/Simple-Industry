@@ -15,7 +15,7 @@ public class SimpleIndustryJade implements IWailaPlugin
 	@Override
 	public void register(IWailaCommonRegistration registration) 
 	{
-		registration.registerBlockDataProvider(MachineInfo.INSTANCE, MachineBlockEntity.class);
+		registration.registerBlockDataProvider(MachineData.INSTANCE, MachineBlockEntity.class);
 	}
 	
 	@Override

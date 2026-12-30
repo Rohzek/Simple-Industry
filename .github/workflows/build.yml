@@ -20,7 +20,7 @@ jobs:
       - name: Build ${{ matrix.mc }}
         run: ./gradlew :${{ matrix.mc }}:build
       - name: Install a virtual display
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 > /dev/null
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 > /dev/null
       - name: Test on a server and a client
         run: tools/smoke.sh ${{ matrix.mc }}
       - uses: actions/upload-artifact@v4

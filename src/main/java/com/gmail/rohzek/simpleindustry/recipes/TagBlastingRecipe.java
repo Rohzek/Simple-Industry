@@ -1,5 +1,10 @@
 package com.gmail.rohzek.simpleindustry.recipes;
 
+//? if >=1.21.2 {
+/*import java.util.List;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
+*///?}
+
 import com.gmail.rohzek.simpleindustry.items.SIItems;
 import com.gmail.rohzek.simpleindustry.lib.CommonTags;
 
@@ -67,6 +72,14 @@ public class TagBlastingRecipe extends BlastingRecipe
 		return ingot();
 	}
 	//?}
+	
+	//? if >=1.21.2 {
+	/*@Override
+	public List<RecipeDisplay> display() 
+	{
+		return List.of();
+	}
+	*///?}
 	
 	// The ingot is not known in advance, so these stay out of the recipe book
 	@Override

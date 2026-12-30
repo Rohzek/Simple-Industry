@@ -53,5 +53,13 @@
   "item.simpleindustry.zinc_dust": "Zinc Dust",
   "item.simpleindustry.aluminum_dust": "Aluminum Dust",
   "item.simpleindustry.uranium_dust": "Uranium Dust",
-  "item.simpleindustry.osmium_dust": "Osmium Dust"
+  "item.simpleindustry.osmium_dust": "Osmium Dust",
+  "jei.simpleindustry.crushing": "Crushing",
+  "jei.simpleindustry.gem_crushing": "Gem Crushing",
+  "jei.simpleindustry.dust_smelting": "Dust Smelting",
+  "jade.simpleindustry.tier": "Upgrade: Mk %s",
+  "jade.simpleindustry.progress": "Progress: %s%%",
+  "jade.simpleindustry.fuel": "Fuel left: %s%%",
+  "jade.simpleindustry.bank": "Bank of %s: %s / %s FE",
+  "config.jade.plugin_simpleindustry.machine": "Simple Industry machines"
 }
